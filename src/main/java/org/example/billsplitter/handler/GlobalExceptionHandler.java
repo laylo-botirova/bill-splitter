@@ -10,9 +10,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(OrderNotFoundException.class)
-    public ResponseEntity<String> handleOrderNotFound(OrderNotFoundException exception){
+    public ResponseEntity<String> handleOrderNotFound(OrderNotFoundException exception) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(exception.getMessage());
     }
+
     @ExceptionHandler(PriceNotFoundException.class)
     public ResponseEntity<String> handlePriceNotFound(PriceNotFoundException ex) {
         return ResponseEntity.badRequest().body(ex.getMessage());

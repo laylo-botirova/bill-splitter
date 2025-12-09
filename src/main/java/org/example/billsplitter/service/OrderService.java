@@ -20,7 +20,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ItemRepository itemRepository;
 
-    public OrderResponse createOrder(OrderRequest request){
+    public OrderResponse createOrder(OrderRequest request) {
         Order order = new Order();
         order.setWaiter(request.getWaiter());
         order.setOrderType(request.getOrderType());
@@ -30,7 +30,7 @@ public class OrderService {
 
         orderRepository.save(order);
 
-        return calculateTotals(order) ;
+        return calculateTotals(order);
     }
 
     public OrderResponse getOrder(Long id) {
@@ -39,21 +39,22 @@ public class OrderService {
 
         return calculateTotals(order);
     }
-    private OrderResponse calculateTotals(Order order){
+
+    private OrderResponse calculateTotals(Order order) {
         Map<String, Double> amountPerClient = new java.util.HashMap<>();
-for (String client : order.getItemsByClient().keySet()){
-    double total = 0;
+        for (String client : order.getItemsByClient().keySet()) {
+            double total = 0;
 
-    for (String itemName : order.getItemsByClient().get(client)){
-        Item item =  itemRepository.findByName(itemName)
-                .orElseThrow(() -> new PriceNotFoundException(itemName));
+            for (String itemName : order.getItemsByClient().get(client)) {
+                Item item = itemRepository.findByName(itemName)
+                        .orElseThrow(() -> new PriceNotFoundException(itemName));
 
-        total += item.getPrice().doubleValue();
-    }
-    total += total * (order.getCommissionPercentage() / 100);
+                total += item.getPrice().doubleValue();
+            }
+            total += total * (order.getCommissionPercentage() / 100);
 
-    amountPerClient.put(client, total);
-}
+            amountPerClient.put(client, total);
+        }
         order.setTotalAmountByClient(amountPerClient);
         orderRepository.save(order);
 

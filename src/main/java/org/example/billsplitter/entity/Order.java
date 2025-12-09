@@ -5,9 +5,6 @@ import lombok.Data;
 
 import org.example.billsplitter.enums.OrderType;
 import org.example.billsplitter.enums.PaymentStatus;
-
-
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +22,7 @@ public class Order {
     private OrderType orderType;
 
     @Enumerated(EnumType.STRING)
-    private PaymentStatus paymentStatus=PaymentStatus.UNPAID;
+    private PaymentStatus paymentStatus = PaymentStatus.UNPAID;
 
     @Convert(converter = StringListConverter.class)
     @ElementCollection
