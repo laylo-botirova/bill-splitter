@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 public class PayController {
     private final PayService payService;
+
     @PostMapping
-    public PayResponse pay(@RequestBody PayRequest request){
+    public PayResponse pay(@RequestBody PayRequest request) {
         return payService.pay(request);
     }
-
 }

@@ -16,12 +16,12 @@ public class ItemController {
     private final ItemService itemService;
 
     @PostMapping
-    public Item addItem(@RequestBody ItemDto request){
+    public Item addItem(@RequestBody ItemDto request) {
         return itemService.addItem(request.getName(), request.getPrice().doubleValue());
-
     }
+
     @GetMapping
-    public List<Item> getAllItems(){
+    public List<Item> getAllItems() {
         return itemService.getAllItems();
     }
 

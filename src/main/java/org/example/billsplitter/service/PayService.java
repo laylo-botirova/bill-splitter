@@ -17,8 +17,7 @@ public class PayService {
 
     public PayResponse pay(PayRequest request) {
 
-        Order order = orderRepository.findById(request.getOrderId())
-                .orElseThrow(() -> new OrderNotFoundException(request.getOrderId()));
+        Order order = orderRepository.findById(request.getOrderId()).orElseThrow(() -> new OrderNotFoundException(request.getOrderId()));
 
         String client = request.getClientName();
 
@@ -39,15 +38,9 @@ public class PayService {
         double remaining = clientTotal - newPaid;
 
         // all clients paid check
-        boolean allPaid = order.getTotalAmountByClient().entrySet()
-                .stream()
-                .allMatch(e ->
-                        order.getAmountPaidByClient().getOrDefault(e.getKey(), 0.0)
-                                >= e.getValue()
-                );
+        boolean allPaid = order.getTotalAmountByClient().entrySet().stream().allMatch(e -> order.getAmountPaidByClient().getOrDefault(e.getKey(), 0.0) >= e.getValue());
 
-        if (allPaid)
-            order.setPaymentStatus(PaymentStatus.PAID);
+        if (allPaid) order.setPaymentStatus(PaymentStatus.PAID);
 
         orderRepository.save(order);
 

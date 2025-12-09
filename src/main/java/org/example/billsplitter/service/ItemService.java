@@ -12,14 +12,15 @@ import java.util.List;
 public class ItemService {
     private final ItemRepository itemRepository;
 
-    public Item addItem(String name, double price){
+    public Item addItem(String name, double price) {
         Item item = new Item();
         item.setName(name);
         item.setPrice(java.math.BigDecimal.valueOf(price));
 
         return itemRepository.save(item);
     }
-    public List<Item> getAllItems(){
-        return  itemRepository.findAll();
+
+    public List<Item> getAllItems() {
+        return itemRepository.findAll();
     }
 }
